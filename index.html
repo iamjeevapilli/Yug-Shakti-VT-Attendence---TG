@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="YS Geo-FRS" />
 <link rel="apple-touch-icon" href="/logo.png" />
 <script src="https://unpkg.com/lucide@latest"></script>
-<script src="vts_data.js?v=20261121_2"></script>
+<script src="vts_data.js?v=20261126_1"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -3962,7 +3962,7 @@ const DB = {
     try {
       const docRef = db.collection('yug_data').doc(k);
       const snap = await docRef.get();
-      const isStaleT = (arr) => k === 'teachers' && window.SEED && Array.isArray(arr) && (arr.length < window.SEED.length || arr.some(t => t.phone === '6304174585' || t.name === 'SAMILETI LALITHA' || t.ph === '6304174585' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || (t.name === 'DOMALAPALLY CHIRANJEEVI' && t.hmPhone !== '8977674919')));
+      const isStaleT = (arr) => k === 'teachers' && window.SEED && Array.isArray(arr) && (arr.length < window.SEED.length || arr.some(t => t.phone === '6304174585' || t.name === 'SAMILETI LALITHA' || t.ph === '6304174585' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || t.name === 'B N VIJAY KUMAR' || t.ph === '8790232523' || t.phone === '8790232523' || (t.name === 'DOMALAPALLY CHIRANJEEVI' && t.hmPhone !== '8977674919')));
       if(snap.exists) {
         const cloudData = snap.data().data;
         const parsedSnap = JSON.parse(cloudData);
@@ -4253,7 +4253,7 @@ window.SEED=[
 {ph:"9553153150",name:"DYARAPOGU MALLIKA",sector:"BEAUTY AND WELLNESS",school:"ZPHS GIRLS KOTHAKOTA (PMSHRI)",yug:"YUG/HG/25-26/TG/BW-53/P-2",lat:16.379389,lng:77.9437394,pass:"pass123"},
 {ph:"9642543180",name:"BASHAPAKA JYOSHNA",sector:"HEALTH CARE",school:"TGMS KORLAPAHAD",yug:"YUG/HR/25/TG/HC-1",lat:17.17363,lng:79.484946,pass:"pass123"},
 {ph:"7075379758",name:"M.LAKSHMI",sector:"APPAREL",school:"ZPHS DHARUR",yug:"YUG/HR/25-26/TG/BW-25/P-3",lat:17.3079051971435,lng:77.7724227905273,pass:"pass123"},
-{ph:"8790232523",name:"B N VIJAY KUMAR",sector:"BEAUTY AND WELLNESS",school:"TGMREIS BOYS-1 KANDI",yug:"YUG/HR/25-26/TG/BW-59/P-3",lat:17.563452,lng:78.115555,pass:"pass123"},
+{ph:"9346285615",name:"Mamatha S",email:"abhinetha32@gmail.com",sector:"BEAUTY AND WELLNESS",school:"PMSHRI TGMREIS BOYS -1 KANDI",yug:"YUG/HR/25-26/TG/BW-59/P-3",lat:17.563452,lng:78.115555,pass:"pass123",qual:"Open Degree BA",exp:"4 years",expCurr:"2 years",expTotal:"4 years",aadhar:"648288899286",pan:"FJYPK3096L"},
 {ph:"6301694788",name:"P ASHWINI",sector:"APPAREL",school:"ZPHS KISTAREDDYPET",yug:"YUG/HR/25-26/TG/ARL-10",lat:17.5182345,lng:78.2798765,pass:"pass123"},
 {ph:"7672055371",name:"GATTU SRILATHA",sector:"APPAREL",school:"ZPHS AKUNOOR",yug:"YUG/HR/25-26/TG/ARL-18",lat:17.973078,lng:79.023779,pass:"pass123"},
 {ph:"7569703840",name:"BOMMENA MOUNIKA",sector:"APPAREL",school:"PMSHRI TGSWRES/JC(G) RAMAKKAPET",yug:"YUG/HR/25-26/TG/AP-16/P-2",lat:18.188741,lng:78.633187,pass:"pass123"},
@@ -4406,13 +4406,13 @@ async function initApp(){
   const dataVer=DB.get('dataVer',0);
   let currentTeachers=DB.get('teachers',[]);
   const hasStaleDetails = currentTeachers.some(t => t.ph === '6304174585' || t.name === 'SAMILETI LALITHA' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || (t.name === 'DOMALAPALLY CHIRANJEEVI' && t.hmPhone !== '8977674919'));
-  if(dataVer<19 || currentTeachers.length < SEED.length || hasStaleDetails){
+  if(dataVer<20 || currentTeachers.length < SEED.length || hasStaleDetails){
     const migrated=await Promise.all(SEED.map(async t=>{
       const ph=await sha256(t.pass||'pass123');
       return {...t,passHash:ph,pass:undefined};
     }));
     DB.set('teachers',migrated);
-    DB.set('dataVer',19);
+    DB.set('dataVer',20);
     DB.set('teachersHashed',true);
     console.log('✅ Teachers upgraded to '+migrated.length+' records (All recent VT replacements synced)');
   }
@@ -5783,7 +5783,7 @@ function vtdExportCSV() {
 
 async function openVtsInNewTab() {
   const token = await ensureAdminToken();
-  const url = 'vts.html?v=20261121_2' + (token ? ('&token=' + encodeURIComponent(token)) : '');
+  const url = 'vts.html?v=20261126_1' + (token ? ('&token=' + encodeURIComponent(token)) : '');
   window.open(url, '_blank');
 }
 
@@ -5794,7 +5794,7 @@ async function rVtsData() {
   }
   const iframe = document.getElementById("vtsFrame") || document.querySelector("#pg-vtsdata iframe");
   if (iframe) {
-    const targetUrl = "vts.html?v=20261121_2" + (token ? ("&token=" + encodeURIComponent(token)) : "");
+    const targetUrl = "vts.html?v=20261126_1" + (token ? ("&token=" + encodeURIComponent(token)) : "");
     const currentSrc = iframe.getAttribute("src") || "";
     if (!currentSrc || currentSrc === "about:blank" || !currentSrc.startsWith("vts.html")) {
       iframe.setAttribute("src", targetUrl);
@@ -8830,11 +8830,11 @@ let yugAIMicActive = false;
 let yugAIMonitorTimer = null;
 let yugAIFullData = null; // cached full VTS data from /api/vts or SEED
 
-// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261121_2 ──
+// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261126_1 ──
 async function yugAILoadFullData() {
   if (yugAIFullData) return yugAIFullData;
 
-  // 1. Best source: bundled vts_data.js?v=20261121_2 (all 254 VTs, all fields)
+  // 1. Best source: bundled vts_data.js?v=20261126_1 (all 254 VTs, all fields)
   if (window.MASTER_VTS_DATA && window.MASTER_VTS_DATA.length) {
     yugAIFullData = window.MASTER_VTS_DATA;
     return yugAIFullData;
