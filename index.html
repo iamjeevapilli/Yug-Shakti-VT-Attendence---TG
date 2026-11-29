@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="YS Geo-FRS" />
 <link rel="apple-touch-icon" href="/logo.png" />
 <script src="https://unpkg.com/lucide@latest"></script>
-<script src="vts_data.js?v=20261126_1"></script>
+<script src="vts_data.js?v=20261129_1"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -5783,7 +5783,7 @@ function vtdExportCSV() {
 
 async function openVtsInNewTab() {
   const token = await ensureAdminToken();
-  const url = 'vts.html?v=20261126_1' + (token ? ('&token=' + encodeURIComponent(token)) : '');
+  const url = 'vts.html?v=20261129_1' + (token ? ('&token=' + encodeURIComponent(token)) : '');
   window.open(url, '_blank');
 }
 
@@ -5794,7 +5794,7 @@ async function rVtsData() {
   }
   const iframe = document.getElementById("vtsFrame") || document.querySelector("#pg-vtsdata iframe");
   if (iframe) {
-    const targetUrl = "vts.html?v=20261126_1" + (token ? ("&token=" + encodeURIComponent(token)) : "");
+    const targetUrl = "vts.html?v=20261129_1" + (token ? ("&token=" + encodeURIComponent(token)) : "");
     const currentSrc = iframe.getAttribute("src") || "";
     if (!currentSrc || currentSrc === "about:blank" || !currentSrc.startsWith("vts.html")) {
       iframe.setAttribute("src", targetUrl);
@@ -8830,11 +8830,11 @@ let yugAIMicActive = false;
 let yugAIMonitorTimer = null;
 let yugAIFullData = null; // cached full VTS data from /api/vts or SEED
 
-// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261126_1 ──
+// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261129_1 ──
 async function yugAILoadFullData() {
   if (yugAIFullData) return yugAIFullData;
 
-  // 1. Best source: bundled vts_data.js?v=20261126_1 (all 254 VTs, all fields)
+  // 1. Best source: bundled vts_data.js?v=20261129_1 (all 254 VTs, all fields)
   if (window.MASTER_VTS_DATA && window.MASTER_VTS_DATA.length) {
     yugAIFullData = window.MASTER_VTS_DATA;
     return yugAIFullData;
