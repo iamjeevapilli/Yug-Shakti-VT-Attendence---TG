@@ -270,7 +270,69 @@ tbody td strong{color:var(--ink);font-weight:600}
   }
 </style>
 
-<script src="vts_data.js?v=20261129_1"></script>
+<script src="vts_data.js?v=20261130_1"></script>
+<style id="vts-travel-style">
+/* Travel Clean UI Overhaul for vts.html */
+body {
+  background: #fbf9f6 !important;
+  color: #0f172a !important;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 45%, #e11d48 100%) !important;
+  border-radius: 0 0 28px 28px !important;
+  box-shadow: 0 16px 40px rgba(225, 29, 72, 0.15) !important;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05) !important;
+}
+
+.tab {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+}
+.tab.active {
+  background: linear-gradient(135deg, #ff5a5f 0%, #ff385c 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 24px rgba(255, 56, 92, 0.35) !important;
+}
+
+.search-wrap input {
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+}
+.search-wrap input:focus {
+  border-color: #ff385c !important;
+  box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15) !important;
+}
+
+/* Travel Map View Container in vts.html */
+#mapView {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: #ffffff;
+  margin: 16px auto;
+  max-width: 1200px;
+}
+#theMap {
+  height: 600px;
+  width: 100%;
+}
+@media(max-width:768px) {
+  #theMap { height: calc(100vh - 200px); }
+}
+</style>
 </head>
 <body>
 
