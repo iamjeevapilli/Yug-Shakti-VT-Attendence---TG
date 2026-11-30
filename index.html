@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="YS Geo-FRS" />
 <link rel="apple-touch-icon" href="/logo.png" />
 <script src="https://unpkg.com/lucide@latest"></script>
-<script src="vts_data.js?v=20261130_5"></script>
+<script src="vts_data.js?v=20261201_1"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -4406,13 +4406,13 @@ async function initApp(){
   const dataVer=DB.get('dataVer',0);
   let currentTeachers=DB.get('teachers',[]);
   const hasStaleDetails = currentTeachers.some(t => t.ph === '6304174585' || t.name === 'SAMILETI LALITHA' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || ((t.school && t.school.includes('RAVIRYALA')) && t.hmPhone !== '8977674919'));
-  if(dataVer<21 || currentTeachers.length < SEED.length || hasStaleDetails){
+  if(dataVer<22 || currentTeachers.length < SEED.length || hasStaleDetails){
     const migrated=await Promise.all(SEED.map(async t=>{
       const ph=await sha256(t.pass||'pass123');
       return {...t,passHash:ph,pass:undefined};
     }));
     DB.set('teachers',migrated);
-    DB.set('dataVer',21);
+    DB.set('dataVer',22);
     DB.set('teachersHashed',true);
     console.log('✅ Teachers upgraded to '+migrated.length+' records (All recent VT replacements synced)');
   }
@@ -8830,11 +8830,11 @@ let yugAIMicActive = false;
 let yugAIMonitorTimer = null;
 let yugAIFullData = null; // cached full VTS data from /api/vts or SEED
 
-// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261130_5 ──
+// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261201_1 ──
 async function yugAILoadFullData() {
   if (yugAIFullData) return yugAIFullData;
 
-  // 1. Best source: bundled vts_data.js?v=20261130_5 (all 254 VTs, all fields)
+  // 1. Best source: bundled vts_data.js?v=20261201_1 (all 254 VTs, all fields)
   if (window.MASTER_VTS_DATA && window.MASTER_VTS_DATA.length) {
     yugAIFullData = window.MASTER_VTS_DATA;
     return yugAIFullData;
