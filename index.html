@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="YS Geo-FRS" />
 <link rel="apple-touch-icon" href="/logo.png" />
 <script src="https://unpkg.com/lucide@latest"></script>
-<script src="vts_data.js?v=20261130_4"></script>
+<script src="vts_data.js?v=20261130_5"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -3962,7 +3962,7 @@ const DB = {
     try {
       const docRef = db.collection('yug_data').doc(k);
       const snap = await docRef.get();
-      const isStaleT = (arr) => k === 'teachers' && window.SEED && Array.isArray(arr) && (arr.length < window.SEED.length || arr.some(t => t.phone === '6304174585' || t.name === 'SAMILETI LALITHA' || t.ph === '6304174585' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || t.name === 'B N VIJAY KUMAR' || t.ph === '8790232523' || t.phone === '8790232523' || (t.name === 'DOMALAPALLY CHIRANJEEVI' && t.hmPhone !== '8977674919')));
+      const isStaleT = (arr) => k === 'teachers' && window.SEED && Array.isArray(arr) && (arr.length < window.SEED.length || arr.some(t => t.phone === '6304174585' || t.name === 'SAMILETI LALITHA' || t.ph === '6304174585' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || t.name === 'B N VIJAY KUMAR' || t.ph === '8790232523' || t.phone === '8790232523' || ((t.school && t.school.includes('RAVIRYALA')) && t.hmPhone !== '8977674919')));
       if(snap.exists) {
         const cloudData = snap.data().data;
         const parsedSnap = JSON.parse(cloudData);
@@ -4272,7 +4272,7 @@ window.SEED=[
 {ph:"9030558335",name:"ELTHURI MARIYA",sector:"HEALTH CARE",school:"PMSHRI ZPHS CHEEKATIMAMIDI",yug:"YUG/HR/25-26/HC -111/B/P-2",lat:17.599243,lng:78.749121,pass:"pass123"},
 {ph:"9494819058",name:"SIRISILLA.MAHESHWERI",sector:"BEAUTY AND WELLNESS",school:"MOHANMORGAN 754@GMAIL. COM",yug:"YUG/HR/25-26/TG/BW-28",lat:17.937228,lng:78.634022,pass:"pass123"},
 {ph:"8897210704",name:"SHAIK MUSTHAFA",sector:"AUTOMOTIVE",school:"TGSWREIS COE JC (B) CHILKUR",yug:"YUG/HR/25-26/TG/AU-1",lat:17.3589,lng:78.2986,pass:"pass123"},
-{ph:"9000108045",name:"DOMALAPALLY CHIRANJEEVI",sector:"AUTOMOTIVE",school:"PMSHRI ZPHS(B) RAVIRYALA",yug:"YUG/HR/25-26/TG/HC-RE-8",lat:17.2152548,lng:78.5110063,pass:"pass123"},
+{ph:"9000108045",name:"DOMALAPALLY CHIRANJEEVI",sector:"AUTOMOTIVE",school:"PMSHRI ZPHS(B) RAVIRYALA",yug:"YUG/HR/25-26/TG/HC-RE-8",lat:17.2152548,lng:78.5110063,hm:"B UMA DEVI",hmPhone:"8977674919",hmEmail:"zphsboyskr123@gmail.com",pass:"pass123"},
 {ph:"9542328840",name:"P RADHIKA",sector:"BEAUTY AND WELLNESS",school:"ZPHS MAMBAPUR",yug:"YUG/HR/25-26/TG/BW-84/P-2",lat:17.291612,lng:77.666622,pass:"pass123"},
 {ph:"9133470109",name:"BONKOORU SWAPNA",sector:"BEAUTY AND WELLNESS",school:"ZPHS NAVALGA",yug:"YUG/HR/25-26/TG/BW-2",lat:17.197931,lng:77.478622,pass:"pass123"},
 {ph:"9676321430",name:"VELPULA SHASHIPAL",sector:"AUTOMOTIVE",school:"TSWREIS (BOYS) KOHEDA",yug:"YUG/HR/25-26/TG/AU-46",lat:18.1547568,lng:79.1020845,pass:"pass123"},
@@ -4296,7 +4296,7 @@ window.SEED=[
 {ph:"9010246062",name:"CHUNCHU SUHASINI",sector:"BEAUTY AND WELLNESS",school:"TGSWREIS /JC /G PARVATHAGIRI",yug:"YUG/HR/25-26/TG/BW-92/P-3",lat:17.746518,lng:79.719524,pass:"pass123"},
 {ph:"9573183780",name:"GANJI ANUSHA",sector:"BEAUTY AND WELLNESS",school:"PMSHRI ZPHS, DUGGONDI",yug:"YUG/HR/25-26/TG/BW-130",lat:18.018468,lng:79.804958,pass:"pass123"},
 {ph:"7013373364",name:"GOUTHAMI .P",sector:"APPAREL",school:"KGBVKRISHNA",yug:"YUG/HR/25-26/TG/ARL-21",lat:16.419793,lng:77.35702,pass:"pass123"},
-{ph:"8019866864",name:"MENDE SANTHOSHA",sector:"APPAREL",school:"PMSHRI ZPHS(B) RAVIRYALA",yug:"YUG/HR/25-26/TG/ARL-04",lat:17.2152548,lng:78.5110063,pass:"pass123"},
+{ph:"8019866864",name:"MENDE SANTHOSHA",sector:"APPAREL",school:"PMSHRI ZPHS(B) RAVIRYALA",yug:"YUG/HR/25-26/TG/ARL-04",lat:17.2152548,lng:78.5110063,hm:"B UMA DEVI",hmPhone:"8977674919",hmEmail:"zphsboyskr123@gmail.com",pass:"pass123"},
 {ph:"9010081419",name:"BANDANADAM SUDHA",sector:"HEALTH CARE",school:"PMSHRI TGMS MADDUR",yug:"YUG/HR/25-26/TG/HC-22",lat:17.9255466461181,lng:79.0525207519531,pass:"pass123"},
 {ph:"6309360200",name:"BATHINI JYOTHI",sector:"HEALTH CARE",school:"PMSHRI TGSWR BOYS HOSTEL BHONGIR",yug:"YUG/HR/25-26/TG/HC-114/B/P-2",lat:17.516763,lng:78.908582,pass:"pass123"},
 {ph:"9392560792",name:"GUDALA SANGEETA",sector:"BEAUTY AND WELLNESS",school:"PMSHRI ZPHS MEKAVANAMPALLY",yug:"YUG/HR/25-26/TG/BW-81/P-3",lat:17.5608065,lng:77.9133717,pass:"pass123"},
@@ -4405,14 +4405,14 @@ async function initApp(){
     // Migrate teacher plain-text passwords to hashed, and force-upgrade if count is stale or has old data
   const dataVer=DB.get('dataVer',0);
   let currentTeachers=DB.get('teachers',[]);
-  const hasStaleDetails = currentTeachers.some(t => t.ph === '6304174585' || t.name === 'SAMILETI LALITHA' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || (t.name === 'DOMALAPALLY CHIRANJEEVI' && t.hmPhone !== '8977674919'));
-  if(dataVer<20 || currentTeachers.length < SEED.length || hasStaleDetails){
+  const hasStaleDetails = currentTeachers.some(t => t.ph === '6304174585' || t.name === 'SAMILETI LALITHA' || t.name === 'THOPARAPU LOKESH' || t.name === 'VADTHYA KALPANA' || t.name === 'KALPANA VADITYA' || t.name === 'OGGU MOHAN' || t.name === 'SANDRU MADHAVI' || t.name === 'DASARI SARITHA' || t.name === 'GOUNDLA SHARADHA' || t.name === 'VALGOT VINAY' || t.name === 'BALEMLA ASHWINI' || ((t.school && t.school.includes('RAVIRYALA')) && t.hmPhone !== '8977674919'));
+  if(dataVer<21 || currentTeachers.length < SEED.length || hasStaleDetails){
     const migrated=await Promise.all(SEED.map(async t=>{
       const ph=await sha256(t.pass||'pass123');
       return {...t,passHash:ph,pass:undefined};
     }));
     DB.set('teachers',migrated);
-    DB.set('dataVer',20);
+    DB.set('dataVer',21);
     DB.set('teachersHashed',true);
     console.log('✅ Teachers upgraded to '+migrated.length+' records (All recent VT replacements synced)');
   }
@@ -8830,11 +8830,11 @@ let yugAIMicActive = false;
 let yugAIMonitorTimer = null;
 let yugAIFullData = null; // cached full VTS data from /api/vts or SEED
 
-// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261130_4 ──
+// ── Load Full VTS Data — rich fields from bundled vts_data.js?v=20261130_5 ──
 async function yugAILoadFullData() {
   if (yugAIFullData) return yugAIFullData;
 
-  // 1. Best source: bundled vts_data.js?v=20261130_4 (all 254 VTs, all fields)
+  // 1. Best source: bundled vts_data.js?v=20261130_5 (all 254 VTs, all fields)
   if (window.MASTER_VTS_DATA && window.MASTER_VTS_DATA.length) {
     yugAIFullData = window.MASTER_VTS_DATA;
     return yugAIFullData;
